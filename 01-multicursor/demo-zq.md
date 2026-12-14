@@ -3,7 +3,7 @@
 Commands to demo:
 - On `user`: `zq*` - just look at the cursors, then `Ctrl-L`
 - On `user`: `zq*ciw` account `Esc` - rename every match
-- In the paragraph: `vipzqw`, then `gUiw` - uppercase every word
+- In the paragraph: `vipzqw`, then `gUl` - capitalize every word
 - On the first `ab`: `Ctrl-v 3j zql`, then `i-` `Esc` - a column
 
 const user = getUser()
