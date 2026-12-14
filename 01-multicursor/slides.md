@@ -1,0 +1,204 @@
+# Multicursor in Neovim 0.13
+
+<!-- new_lines: 3 -->
+
+```bash +exec_replace
+echo "Multicursor" | figlet -f small -w 90
+```
+
+<!-- end_slide -->
+
+# What is Multicursor?
+
+> <span style="color: #00d7ff">WHAT:</span> Extra cursors that repeat your edits as you type
+> <span style="color: #00d7ff">WHY:</span> Built into Neovim 0.13 - no plugin needed
+
+- <span style="color: #00d7ff">SEMANTIC:</span> Replays *actions*, not keys - `viw` picks each cursor's own word
+- <span style="color: #00d7ff">EVERYTHING:</span> Normal commands, insert mode, mappings, even macros
+- <span style="color: #00d7ff">ATOMIC:</span> One `u` undoes the edit at all cursors
+- <span style="color: #00d7ff">LOCAL:</span> Each cursor has its own registers - yanks are joined on exit
+
+Help: `:h multicursor`
+
+<!-- end_slide -->
+
+# #1 Placing Cursors: `Q`
+
+> <span style="color: #00d7ff">WHAT:</span> Drop cursors by hand or on every selected line
+> <span style="color: #00d7ff">WHY:</span> The quickest way to start a session
+
+| Command | Effect |
+|---------|--------|
+| `Q` | Toggle a cursor at current position |
+| `{Visual}Q` | Cursor on each selected line (same column) |
+| `1Q` / `2Q` | Force add / force remove |
+
+Heads up: `Q` used to replay the last macro - not anymore!
+
+```bash +exec +acquire_terminal
+nvim demo-place.md
+```
+
+<!-- end_slide -->
+
+# #2 Cursors from a Motion: `zq{motion}`
+
+> <span style="color: #00d7ff">WHAT:</span> Place a cursor at every target of a motion
+> <span style="color: #00d7ff">WHY:</span> Think `%:g` - but as an operator
+
+| Command | Cursors at |
+|---------|------------|
+| `zq*` | Every match of word under cursor |
+| `zqw` | Every word (to end of buffer) |
+| `vipzqw` | Every word in paragraph |
+| `Ctrl-v 3j zql` | Each line of a block column |
+| `zq*ciw` | ...then change every match |
+
+`gv` selects the match at each cursor - until you move with `]C`.
+
+```bash +exec +acquire_terminal
+nvim demo-zq.md
+```
+
+<!-- end_slide -->
+
+# #3 Acting on Cursors + Follow Mode `q=`
+
+> <span style="color: #00d7ff">WHAT:</span> Just edit - every cursor does the same
+> <span style="color: #00d7ff">WHY:</span> See the result live, at every spot
+
+| Follow | Motions (`w`, `f=`, `*`) | Edits (`D`, `A`, `cw`) |
+|--------|--------------------------|------------------------|
+| off | move primary only | run at every cursor |
+| on | move every cursor | run at every cursor |
+
+- `q=` toggles follow mode, status line shows `=3×`
+- `{Visual}Q` turns follow **on**, plain `Q` turns it **off**
+
+Gotcha: follow off + `f=D` = each cursor deletes from where *it* is!
+
+```bash +exec +acquire_terminal
+nvim demo-follow.md
+```
+
+<!-- end_slide -->
+
+# #4 Managing Cursors
+
+> <span style="color: #00d7ff">WHAT:</span> Clear, restore, jump, count
+> <span style="color: #00d7ff">WHY:</span> Fix mistakes without starting over
+
+| Command | Effect |
+|---------|--------|
+| `Ctrl-L` | Clear all cursors (and search highlight) |
+| `gQ` | Restore last cursors |
+| `]C` / `[C` | Jump to next / previous cursor |
+| `]CQ` | Remove cursors one at a time |
+| `g Ctrl-a` | Insert 1, 2, 3, ... at the cursors |
+
+```bash +exec +acquire_terminal
+nvim demo-manage.md
+```
+
+<!-- end_slide -->
+
+# vs. `*` + `cgn` + `.`
+
+> <span style="color: #00d7ff">TASK:</span> Rename a variable in a few places
+
+| Way | Keys |
+|-----|------|
+| Classic | `*` `cgn` new `Esc`, then `.` / `n` to skip |
+| Multicursor | `zq*ciw` new `Esc` |
+
+- Skip a match: `]C` to it, `Q` to drop it, `]C` back to a cursor
+
+<span style="color: #00d7ff">VERDICT:</span> `cgn` to pick one by one, `zq*` to do them all at once
+
+```bash +exec +acquire_terminal
+nvim demo-vs-cgn.md
+```
+
+<!-- end_slide -->
+
+# vs. Visual Block (`00` #2)
+
+> <span style="color: #00d7ff">TASK:</span> Same edit on a column of lines
+
+| Way | Keys |
+|-----|------|
+| Classic | `Ctrl-v 2j $A;` / `Ctrl-v 3j g Ctrl-a` |
+| Multicursor | `Vjj Q A;` / `Vjjj Q 0 g Ctrl-a` |
+
+- Block only does insert/append/change
+- Cursors take any command: `Vjj Q f=lD`
+
+<span style="color: #00d7ff">VERDICT:</span> Block for simple columns, cursors once you need motions
+
+```bash +exec +acquire_terminal
+nvim demo-vs-block.md
+```
+
+<!-- end_slide -->
+
+# vs. `:g` and `:norm` (`00` #3, #5)
+
+> <span style="color: #00d7ff">TASK:</span> Same edit on matching / selected lines
+
+| Way | Keys |
+|-----|------|
+| Classic | `:g/user/norm I# ` |
+| Multicursor | `:g/user/normal! nQ` then `I# ` |
+
+- `:norm` is blind - you type the edit before you see it
+- Cursors show every edit live as you type
+
+<span style="color: #00d7ff">VERDICT:</span> `:norm` for big files and known edits, cursors to see as you go
+
+```bash +exec +acquire_terminal
+nvim demo-vs-norm.md
+```
+
+<!-- end_slide -->
+
+# vs. Macros
+
+> <span style="color: #00d7ff">TASK:</span> A multi-step edit on several lines
+
+| Way | Keys |
+|-----|------|
+| Classic | `qq0cwconst<Esc>A;<Esc>q` then `j@q` |
+| Multicursor | `Vjj Q 0cwconst<Esc>A;<Esc>` |
+| Both! | `Vj Q @q` - macro runs at each cursor |
+
+- Macros are keys, cursors are actions - start macros with `0` or `^`
+
+<span style="color: #00d7ff">VERDICT:</span> Macros to reuse later, cursors for one-off edits
+
+```bash +exec +acquire_terminal
+nvim demo-vs-macro.md
+```
+
+<!-- end_slide -->
+
+# Recap: When to Reach for Which
+
+| Task | Reach for |
+|------|-----------|
+| Change all matches | `zq*ciw` |
+| Change some matches | `*` + `cgn` + `.` |
+| Simple column insert | `Ctrl-v` + `I` / `A` |
+| Column edit with motions | `{Visual}Q` |
+| Thousands of lines | `:g` / `:norm` |
+| Edit you'll repeat later | Macro |
+| Pure text replacement | `:s` - still the king |
+
+<!-- end_slide -->
+
+# That's All Folks!
+
+<!-- new_lines: 3 -->
+
+```bash +exec_replace
+echo "Thanks!" | figlet -f small -w 90
+```
