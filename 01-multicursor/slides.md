@@ -44,7 +44,7 @@ nvim demo-place.md
 # #2 Cursors from a Motion: `zq{motion}`
 
 > <span style="color: #00d7ff">WHAT:</span> Place a cursor at every target of a motion
-> <span style="color: #00d7ff">WHY:</span> Think `%:g` - but as an operator
+> <span style="color: #00d7ff">WHY:</span> Think `:g` - but as an operator
 
 | Command | Cursors at |
 |---------|------------|
