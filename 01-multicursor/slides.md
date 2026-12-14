@@ -51,7 +51,7 @@ nvim demo-place.md
 | `zq*` | Every match of word under cursor |
 | `zqw` | Every word (to end of buffer) |
 | `vipzqw` | Every word in paragraph |
-| `Ctrl-v 3j zql` | Each line of a block column |
+| `Ctrl-v ... zqw` | Every word inside the block |
 | `zq*ciw` | ...then change every match |
 
 `gv` selects the match at each cursor - until you move with `]C`.
