@@ -69,13 +69,11 @@ nvim demo-zq.md
 
 | Follow | Motions (`w`, `f=`, `*`) | Edits (`D`, `A`, `cw`) |
 |--------|--------------------------|------------------------|
-| off | move primary only | run at every cursor |
+| off | move primary only - others stay put | run at every cursor |
 | on | move every cursor | run at every cursor |
 
 - `q=` toggles follow mode, status line shows `=3×`
 - `{Visual}Q` turns follow **on**, plain `Q` turns it **off**
-
-Gotcha: follow off + `f=D` = each cursor deletes from where *it* is!
 
 ```bash +exec +acquire_terminal
 nvim demo-follow.md
