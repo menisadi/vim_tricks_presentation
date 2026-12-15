@@ -100,6 +100,59 @@ nvim demo-manage.md
 
 <!-- end_slide -->
 
+# Every Cursor Finds Its Own Target
+
+> <span style="color: #00d7ff">TASK:</span> Change values that have different lengths
+
+| Keys | Effect |
+|------|--------|
+| `Vjj Q ci"` | Each cursor changes its own `"..."` |
+| `Vjj Q ci(` | Each cursor changes its own `(...)` |
+| `Vjj Q f=lD` | Each cursor deletes from its own `=` |
+
+- Cursors replay *actions*, so text objects and motions adapt per line
+
+```bash +exec +acquire_terminal
+nvim demo-semantic.md
+```
+
+<!-- end_slide -->
+
+# Per-Cursor Registers
+
+> <span style="color: #00d7ff">TASK:</span> Gather or reuse text from many places
+
+| Keys | Effect |
+|------|--------|
+| `Vjj Q yi"` `Ctrl-L` `p` | Paste every yanked value as a list |
+| `Vjj Q yiw A  # ` `Esc` `p` | Each line pastes its own yank |
+
+- Every cursor yanks into its own registers - joined when you exit
+
+```bash +exec +acquire_terminal
+nvim demo-registers.md
+```
+
+<!-- end_slide -->
+
+# Cursors + Macros
+
+> <span style="color: #00d7ff">TASK:</span> A multi-step edit on several lines
+
+| Step | Keys |
+|------|------|
+| Record once | `qq0cwconst<Esc>A;<Esc>q` |
+| Run at every cursor | `Vj Q @q` |
+| Undo everywhere | `u` |
+
+- Macros are keys, cursors are actions - start macros with `0` or `^`
+
+```bash +exec +acquire_terminal
+nvim demo-macro.md
+```
+
+<!-- end_slide -->
+
 # vs. `*` + `cgn` + `.`
 
 > <span style="color: #00d7ff">TASK:</span> Rename a variable in a few places
@@ -119,7 +172,7 @@ nvim demo-vs-cgn.md
 
 <!-- end_slide -->
 
-# vs. Visual Block (`00` #2)
+# vs. Visual Block
 
 > <span style="color: #00d7ff">TASK:</span> Same edit on a column of lines
 
@@ -128,53 +181,13 @@ nvim demo-vs-cgn.md
 | Classic | `Ctrl-v 2j $A;` / `Ctrl-v 3j g Ctrl-a` |
 | Multicursor | `Vjj Q A;` / `Vjjj Q 0 g Ctrl-a` |
 
-- Block only does insert/append/change
-- Cursors take any command: `Vjj Q f=lD`
+- Block only does insert/append/change on one column
+- Cursors take any command, even on ragged lines: `Vjj Q ci(`
 
 <span style="color: #00d7ff">VERDICT:</span> Block for simple columns, cursors once you need motions
 
 ```bash +exec +acquire_terminal
 nvim demo-vs-block.md
-```
-
-<!-- end_slide -->
-
-# vs. `:g` and `:norm` (`00` #3, #5)
-
-> <span style="color: #00d7ff">TASK:</span> Same edit on matching / selected lines
-
-| Way | Keys |
-|-----|------|
-| Classic | `:g/user/norm I# ` |
-| Multicursor | `:g/user/normal! nQ` then `I# ` |
-
-- `:norm` is blind - you type the edit before you see it
-- Cursors show every edit live as you type
-
-<span style="color: #00d7ff">VERDICT:</span> `:norm` for big files and known edits, cursors to see as you go
-
-```bash +exec +acquire_terminal
-nvim demo-vs-norm.md
-```
-
-<!-- end_slide -->
-
-# vs. Macros
-
-> <span style="color: #00d7ff">TASK:</span> A multi-step edit on several lines
-
-| Way | Keys |
-|-----|------|
-| Classic | `qq0cwconst<Esc>A;<Esc>q` then `j@q` |
-| Multicursor | `Vjj Q 0cwconst<Esc>A;<Esc>` |
-| Both! | `Vj Q @q` - macro runs at each cursor |
-
-- Macros are keys, cursors are actions - start macros with `0` or `^`
-
-<span style="color: #00d7ff">VERDICT:</span> Macros to reuse later, cursors for one-off edits
-
-```bash +exec +acquire_terminal
-nvim demo-vs-macro.md
 ```
 
 <!-- end_slide -->
@@ -187,8 +200,9 @@ nvim demo-vs-macro.md
 | Change some matches | `*` + `cgn` + `.` |
 | Simple column insert | `Ctrl-v` + `I` / `A` |
 | Column edit with motions | `{Visual}Q` |
-| Thousands of lines | `:g` / `:norm` |
-| Edit you'll repeat later | Macro |
+| Different-length targets | `{Visual}Q` + text object |
+| Gather scattered text | Per-cursor yank |
+| Multi-step edit, many spots | Macro + `Q` |
 | Pure text replacement | `:s` - still the king |
 
 <!-- end_slide -->

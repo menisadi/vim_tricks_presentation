@@ -3,8 +3,15 @@
 Append `;` - then delete the values:
 - Classic: `Ctrl-v 2j $A;` `Esc`
 - Multicursor: `Vjj` `Q` `A;` `Esc`
-- Only cursors: `Vjj` `Q` `f=lD`
+- With cursors: `Vjj` `Q` `f=lD`
+
+Change the arguments (ragged lines):
+- `Vjj` `Q` `ci(` `x` `Esc`
 
 a = 1
 bb = 22
 ccc = 333
+
+foo(a)
+barbaz(x, y)
+qux(1, 2, 3)
