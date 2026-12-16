@@ -1,9 +1,8 @@
 # vs. Visual Block Demo
 
-Append `;` - then delete the values:
+Append `;` to each line:
 - Classic: `Ctrl-v 2j $A;` `Esc`
-- Multicursor: `Vjj` `Q` `A;` `Esc`
-- With cursors: `Vjj` `Q` `f=lD`
+- Multicursor: `Vjj` `Q` `A;` `Esc` (any visual mode works - `Q` only needs the lines)
 
 Change the arguments (ragged lines):
 - `vip` `Q` `f(ci(` `x` `Esc`
