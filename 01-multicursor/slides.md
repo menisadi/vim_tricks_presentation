@@ -142,8 +142,8 @@ nvim demo-registers.md
 
 | Step | Keys |
 |------|------|
-| Record once | `qq0cwconst<Esc>A;<Esc>q` |
-| Run at every cursor | `Vj Q @q` |
+| Record once | `qq` `0` ...your edits... `q` |
+| Run at every cursor | `{Visual}Q` `@q` |
 | Undo everywhere | `u` |
 
 - Macros are keys, cursors are actions - start macros with `0` or `^`
