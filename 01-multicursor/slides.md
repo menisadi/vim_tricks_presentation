@@ -201,7 +201,7 @@ nvim demo-vs-block.md
 |------|--------------|-------------|
 | `Q` | Drop a cursor here | The spots are scattered |
 | `{Visual}Q` | Cursor on every selected line | Same edit on a list of lines |
-| `zq*ciw` | Change every match of this word | Renaming a variable |
+| `zq{motion}` | Cursor on every match of a motion | Same edit on every target, e.g. `zq*` for a word |
 | `q=` | Motions move all cursors, or just one | Cursors don't move with you |
 | `Ctrl-L` | Clear the cursors | You're done, or lost |
 
