@@ -182,8 +182,8 @@ nvim demo-vs-cgn.md
 | Append `;` | `Ctrl-v` select, `$A;` | `{Visual}Q` `A;` |
 | Number lines | `Ctrl-v` select, `g Ctrl-a` (on existing numbers) | `{Visual}Q` `0` `g Ctrl-a` |
 
-- Block only does insert/append/change on one column
-- Cursors take any command, even on ragged lines: `vip Q f(ci(`
+- Block edits a rectangle: the same columns on every line
+- Cursors take any command, even when targets don't line up
 
 <span style="color: #00d7ff">VERDICT:</span> Block for simple columns, cursors once you need motions
 

@@ -10,6 +10,6 @@ const user = getUser()
 log(user)
 if (user) save(user)
 
-x. apples
-x. bananas
-x. cherries
+. apples
+. bananas
+. cherries
