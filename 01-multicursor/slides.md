@@ -62,18 +62,18 @@ nvim demo-zq.md
 
 <!-- end_slide -->
 
-# #3 Acting on Cursors + Follow Mode `q=`
+# #3 Follow Mode: `q=`
 
-> <span style="color: #00d7ff">WHAT:</span> Just edit - every cursor does the same
-> <span style="color: #00d7ff">WHY:</span> See the result live, at every spot
+> <span style="color: #00d7ff">WHAT:</span> Choose whether motions move every cursor or just the primary
+> <span style="color: #00d7ff">WHY:</span> Edits always run everywhere - motions only when you ask
+
+- `q=` toggles follow mode, status line shows `=3×`
+- `{Visual}Q` turns follow **on**, plain `Q` turns it **off**
 
 | Follow | Motions (`w`, `f=`, `*`) | Edits (`D`, `A`, `cw`) |
 |--------|--------------------------|------------------------|
 | off | move primary only - others stay put | run at every cursor |
 | on | move every cursor | run at every cursor |
-
-- `q=` toggles follow mode, status line shows `=3×`
-- `{Visual}Q` turns follow **on**, plain `Q` turns it **off**
 
 ```bash +exec +acquire_terminal
 nvim demo-follow.md
@@ -104,13 +104,13 @@ nvim demo-manage.md
 
 > <span style="color: #00d7ff">TASK:</span> Change values that have different lengths
 
+Cursors replay *actions*, so text objects and motions adapt per line
+
 | Keys | Effect |
 |------|--------|
 | `vip Q ci"` | Each cursor changes its own `"..."` |
 | `vip Q f(ci(` | Each cursor changes its own `(...)` |
 | `vip Q f=lD` | Each cursor deletes from its own `=` |
-
-- Cursors replay *actions*, so text objects and motions adapt per line
 
 ```bash +exec +acquire_terminal
 nvim demo-semantic.md
@@ -122,12 +122,13 @@ nvim demo-semantic.md
 
 > <span style="color: #00d7ff">TASK:</span> Gather or reuse text from many places
 
+- Every cursor yanks into its own registers - joined when you exit
+- Paste *before* you exit, and each cursor puts back its own yank
+
 | Keys | Effect |
 |------|--------|
 | `vip Q yi"` `Ctrl-L` `p` | Paste every yanked value as a list |
 | `vip Q yiw A  # ` `Esc` `p` | Each line pastes its own yank |
-
-- Every cursor yanks into its own registers - joined when you exit
 
 ```bash +exec +acquire_terminal
 nvim demo-registers.md
