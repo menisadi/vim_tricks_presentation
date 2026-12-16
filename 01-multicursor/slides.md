@@ -106,9 +106,9 @@ nvim demo-manage.md
 
 | Keys | Effect |
 |------|--------|
-| `Vjj Q ci"` | Each cursor changes its own `"..."` |
-| `Vjj Q ci(` | Each cursor changes its own `(...)` |
-| `Vjj Q f=lD` | Each cursor deletes from its own `=` |
+| `vip Q ci"` | Each cursor changes its own `"..."` |
+| `vip Q f(ci(` | Each cursor changes its own `(...)` |
+| `vip Q f=lD` | Each cursor deletes from its own `=` |
 
 - Cursors replay *actions*, so text objects and motions adapt per line
 
@@ -124,8 +124,8 @@ nvim demo-semantic.md
 
 | Keys | Effect |
 |------|--------|
-| `Vjj Q yi"` `Ctrl-L` `p` | Paste every yanked value as a list |
-| `Vjj Q yiw A  # ` `Esc` `p` | Each line pastes its own yank |
+| `vip Q yi"` `Ctrl-L` `p` | Paste every yanked value as a list |
+| `vip Q yiw A  # ` `Esc` `p` | Each line pastes its own yank |
 
 - Every cursor yanks into its own registers - joined when you exit
 
@@ -182,7 +182,7 @@ nvim demo-vs-cgn.md
 | Multicursor | `Vjj Q A;` / `Vjjj Q 0 g Ctrl-a` |
 
 - Block only does insert/append/change on one column
-- Cursors take any command, even on ragged lines: `Vjj Q ci(`
+- Cursors take any command, even on ragged lines: `vip Q f(ci(`
 
 <span style="color: #00d7ff">VERDICT:</span> Block for simple columns, cursors once you need motions
 

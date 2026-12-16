@@ -6,7 +6,7 @@ Append `;` - then delete the values:
 - With cursors: `Vjj` `Q` `f=lD`
 
 Change the arguments (ragged lines):
-- `Vjj` `Q` `ci(` `x` `Esc`
+- `vip` `Q` `f(ci(` `x` `Esc`
 
 a = 1
 bb = 22
