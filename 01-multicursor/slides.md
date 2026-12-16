@@ -177,10 +177,10 @@ nvim demo-vs-cgn.md
 
 > <span style="color: #00d7ff">TASK:</span> Same edit on a column of lines
 
-| Way | Keys |
-|-----|------|
-| Classic | `Ctrl-v 2j $A;` / `Ctrl-v 3j g Ctrl-a` |
-| Multicursor | `Vjj Q A;` / `Vjjj Q 0 g Ctrl-a` |
+| Task | Classic | Multicursor |
+|------|---------|-------------|
+| Append `;` | `Ctrl-v` select, `$A;` | `{Visual}Q` `A;` |
+| Number lines | `Ctrl-v` select, `g Ctrl-a` (on existing numbers) | `{Visual}Q` `0` `g Ctrl-a` |
 
 - Block only does insert/append/change on one column
 - Cursors take any command, even on ragged lines: `vip Q f(ci(`
