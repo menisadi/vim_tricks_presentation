@@ -180,7 +180,7 @@ nvim demo-vs-cgn.md
 | Task | Classic | Multicursor |
 |------|---------|-------------|
 | Append `;` | `Ctrl-v` select, `$A;` | `{Visual}Q` `A;` |
-| Number lines | `Ctrl-v` select, `g Ctrl-a` (on existing numbers) | `{Visual}Q` `0` `g Ctrl-a` |
+| Number lines | `Ctrl-v` select, `g Ctrl-a` (existing numbers) | `{Visual}Q` `0` `g Ctrl-a` |
 
 - Block edits a rectangle: the same columns on every line
 - Cursors take any command, even when targets don't line up
@@ -201,7 +201,7 @@ nvim demo-vs-block.md
 |------|--------------|-------------|
 | `Q` | Drop a cursor here | The spots are scattered |
 | `{Visual}Q` | Cursor on every selected line | Same edit on a list of lines |
-| `zq{motion}` | Cursor on every match of a motion | Same edit on every target, e.g. `zq*` for a word |
+| `zq{motion}` | Cursor on every match of a motion | Same edit on every target |
 | `q=` | Motions move all cursors, or just one | Cursors don't move with you |
 | `Ctrl-L` | Clear the cursors | You're done, or lost |
 
