@@ -8,7 +8,7 @@ echo "Multicursor" | figlet -f small -w 90
 
 <!-- end_slide -->
 
-# What is Multicursor?
+## What is Multicursor?
 
 > <span style="color: #00d7ff">WHAT:</span> Extra cursors that repeat your edits as you type
 > <span style="color: #00d7ff">WHY:</span> Built into Neovim 0.13 - no plugin needed
@@ -22,7 +22,7 @@ Help: `:h multicursor`
 
 <!-- end_slide -->
 
-# #1 Placing Cursors: `Q`
+## #1 Placing Cursors: `Q`
 
 > <span style="color: #00d7ff">WHAT:</span> Drop cursors by hand or on every selected line
 > <span style="color: #00d7ff">WHY:</span> The quickest way to start a session
@@ -41,7 +41,7 @@ nvim demo-place.md
 
 <!-- end_slide -->
 
-# #2 Cursors from a Motion: `zq{motion}`
+## #2 Cursors from a Motion: `zq{motion}`
 
 > <span style="color: #00d7ff">WHAT:</span> Place a cursor at every target of a motion
 > <span style="color: #00d7ff">WHY:</span> Think `:g` - but as an operator
@@ -62,7 +62,7 @@ nvim demo-zq.md
 
 <!-- end_slide -->
 
-# #3 Follow Mode: `q=`
+## #3 Follow Mode: `q=`
 
 > <span style="color: #00d7ff">WHAT:</span> Choose whether motions move every cursor or just the primary
 > <span style="color: #00d7ff">WHY:</span> Edits always run everywhere - motions only when you ask
@@ -81,7 +81,7 @@ nvim demo-follow.md
 
 <!-- end_slide -->
 
-# #4 Managing Cursors
+## #4 Managing Cursors
 
 > <span style="color: #00d7ff">WHAT:</span> Clear, restore, jump, count
 > <span style="color: #00d7ff">WHY:</span> Fix mistakes without starting over
@@ -100,7 +100,7 @@ nvim demo-manage.md
 
 <!-- end_slide -->
 
-# Every Cursor Finds Its Own Target
+## Every Cursor Finds Its Own Target
 
 > <span style="color: #00d7ff">TASK:</span> Change values that have different lengths
 
@@ -118,7 +118,7 @@ nvim demo-semantic.md
 
 <!-- end_slide -->
 
-# Per-Cursor Registers
+## Per-Cursor Registers
 
 > <span style="color: #00d7ff">TASK:</span> Gather or reuse text from many places
 
@@ -128,7 +128,7 @@ nvim demo-semantic.md
 | Keys | Effect |
 |------|--------|
 | `vip Q yi"` `Ctrl-L` `p` | Paste every yanked value as a list |
-| `vip Q yiw A  # ` `Esc` `p` | Each line pastes its own yank |
+| `vip Q yiw A  #` `Esc` `p` | Each line pastes its own yank |
 
 ```bash +exec +acquire_terminal
 nvim demo-registers.md
@@ -136,7 +136,7 @@ nvim demo-registers.md
 
 <!-- end_slide -->
 
-# Cursors + Macros
+## Cursors + Macros
 
 > <span style="color: #00d7ff">TASK:</span> A multi-step edit on several lines
 
@@ -154,7 +154,7 @@ nvim demo-macro.md
 
 <!-- end_slide -->
 
-# vs. `*` + `cgn` + `.`
+## vs. `*` + `cgn` + `.`
 
 > <span style="color: #00d7ff">TASK:</span> Rename a variable in a few places
 
@@ -173,7 +173,7 @@ nvim demo-vs-cgn.md
 
 <!-- end_slide -->
 
-# vs. Visual Block
+## vs. Visual Block
 
 > <span style="color: #00d7ff">TASK:</span> Same edit on a column of lines
 
@@ -193,7 +193,7 @@ nvim demo-vs-block.md
 
 <!-- end_slide -->
 
-# Recap: When to Reach for Which
+## Recap
 
 | Task | Reach for |
 |------|-----------|
@@ -204,11 +204,10 @@ nvim demo-vs-block.md
 | Different-length targets | `{Visual}Q` + text object |
 | Gather scattered text | Per-cursor yank |
 | Multi-step edit, many spots | Macro + `Q` |
-| Pure text replacement | `:s` - still the king |
 
 <!-- end_slide -->
 
-# That's All Folks!
+## That's All Folks
 
 <!-- new_lines: 3 -->
 
