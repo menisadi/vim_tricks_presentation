@@ -193,17 +193,19 @@ nvim demo-vs-block.md
 
 <!-- end_slide -->
 
-## Recap
+## Remember These
 
-| Task | Reach for |
-|------|-----------|
-| Change all matches | `zq*ciw` |
-| Change some matches | `*` + `cgn` + `.` |
-| Simple column insert | `Ctrl-v` + `I` / `A` |
-| Column edit with motions | `{Visual}Q` |
-| Different-length targets | `{Visual}Q` + text object |
-| Gather scattered text | Per-cursor yank |
-| Multi-step edit, many spots | Macro + `Q` |
+> <span style="color: #00d7ff">IDEA:</span> Cursors replay *actions*, not keys - each one finds its own target
+
+| Keys | What it does | Use it when |
+|------|--------------|-------------|
+| `Q` | Drop a cursor here | The spots are scattered |
+| `{Visual}Q` | Cursor on every selected line | Same edit on a list of lines |
+| `zq*ciw` | Change every match of this word | Renaming a variable |
+| `q=` | Motions move all cursors, or just one | Cursors don't move with you |
+| `Ctrl-L` | Clear the cursors | You're done, or lost |
+
+Forgot the rest? `:h multicursor`
 
 <!-- end_slide -->
 
