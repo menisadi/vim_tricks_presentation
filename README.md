@@ -7,12 +7,13 @@ A collection of [presenterm](https://github.com/mfontanini/presenterm) slide dec
 | # | Deck | Description |
 |---|------|-------------|
 | 00 | **Ten Neovim Tips** | 10 built-in Neovim features you're probably not using |
+| 01 | [**Multicursor**](01-multicursor/) | Built-in multicursor editing in Neovim 0.13 |
 
 Future topics are listed in [IDEAS.md](IDEAS.md).
 
 ## How to run
 
-You need [presenterm](https://github.com/mfontanini/presenterm) and `figlet` installed. Then `cd` into a deck folder and run:
+You need [presenterm](https://github.com/mfontanini/presenterm) and `figlet` installed. Deck 01 also needs Neovim 0.13 or later. Then `cd` into a deck folder and run:
 
 ```sh
 cd 00-ten-nvim-tips
