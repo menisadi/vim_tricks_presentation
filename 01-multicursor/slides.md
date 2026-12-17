@@ -180,7 +180,7 @@ nvim demo-vs-cgn.md
 | Task | Classic | Multicursor |
 |------|---------|-------------|
 | Append `;` | `Ctrl-v` select, `$A;` | `{Visual}Q` `A;` |
-| Number lines | `Ctrl-v` select, `g Ctrl-a` (existing numbers) | `{Visual}Q` `0` `g Ctrl-a` |
+| Number lines | `Ctrl-v` select, `g Ctrl-a` (on existing numbers) | `{Visual}Q` `0` `g Ctrl-a` |
 
 - Block edits a rectangle: the same columns on every line
 - Cursors take any command, even when targets don't line up
@@ -197,13 +197,13 @@ nvim demo-vs-block.md
 
 > <span style="color: #00d7ff">IDEA:</span> Cursors replay *actions*, not keys - each one finds its own target
 
-| Keys | What it does | Use it when |
-|------|--------------|-------------|
-| `Q` | Drop a cursor here | The spots are scattered |
-| `{Visual}Q` | Cursor on every selected line | Same edit on a list of lines |
-| `zq{motion}` | Cursor on every match of a motion | Same edit on every target |
-| `q=` | Motions move all cursors, or just one | Cursors don't move with you |
-| `Ctrl-L` | Clear the cursors | You're done, or lost |
+| Keys | What it does |
+|------|--------------|
+| `Q` | Drop a cursor here |
+| `{Visual}Q` | Cursor on every selected line |
+| `zq{motion}` | Cursor on every match of a motion |
+| `q=` | Motions move all cursors, or just one |
+| `Ctrl-L` | Clear the cursors |
 
 Forgot the rest? `:h multicursor`
 
