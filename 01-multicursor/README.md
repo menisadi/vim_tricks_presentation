@@ -2,7 +2,7 @@
 
 A short slide deck with hands-on demos of Neovim's built-in multicursor. No plugin needed.
 
-![Multicursor demo](demo.gif)
+<img src="demo.gif" alt="Multicursor demo" width="80%">
 
 Cursors replay *actions*, not keys, so each one finds its own target.
 
